@@ -2,6 +2,11 @@
 
 _Only customer-relevant changes are listed. Internal refactoring, tests and housekeeping are omitted._
 
+## 1.1.2 — 2026-12-06
+
+### Improved
+- PHP 8.1 support (Magento 2.4.6); compatibility statement: Magento Open Source / Adobe Commerce 2.4.6–2.4.8, PHP 8.1–8.4 (tested: 2.4.6-p15, 2.4.7-p10, 2.4.8-p5)
+
 ## 1.1.1 — 2026-11-24
 
 ### Fixed
@@ -11,8 +16,3 @@ _Only customer-relevant changes are listed. Internal refactoring, tests and hous
 
 ### New
 - Hyvä compatibility: FAQ page uses a one-column layout; heading, answer and link styles restated for Hyvä
-
-## 1.0.2 — 2026-11-23
-
-### Fixed
-- The New FAQ Entry admin page rendered blank: its layout handle file is now named after the real action (`megventure_faq_entry_new`)
