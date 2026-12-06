@@ -4,6 +4,11 @@ All notable changes to Megventure_Faq are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [semantic versioning](https://semver.org/).
 
+## [1.1.2] — 2026-12-06
+
+### Changed
+- PHP 8.1 support (Magento 2.4.6); compatibility statement: Magento Open Source / Adobe Commerce 2.4.6–2.4.8, PHP 8.1–8.4 (tested: 2.4.6-p15, 2.4.7-p10, 2.4.8-p5).
+
 ## [1.1.1] — 2026-11-24
 
 ### Fixed
