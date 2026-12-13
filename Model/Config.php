@@ -11,6 +11,7 @@ namespace Megventure\Faq\Model;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
+use Magento\Store\Model\StoreManagerInterface;
 
 /**
  * Typed reader for every setting this module owns.
@@ -27,9 +28,11 @@ class Config
 
     /**
      * @param ScopeConfigInterface $scopeConfig
+     * @param StoreManagerInterface $storeManager
      */
     public function __construct(
-        private readonly ScopeConfigInterface $scopeConfig
+        private readonly ScopeConfigInterface $scopeConfig,
+        private readonly StoreManagerInterface $storeManager
     ) {
     }
 
@@ -97,6 +100,43 @@ class Config
     public function fallbackToDefault(?int $storeId = null): bool
     {
         return $this->flag(self::XML_FALLBACK, $storeId);
+    }
+
+    /**
+     * Whether entries without text of their own in this store view show the default text.
+     *
+     * The default text (store 0) is the text of each website's default store
+     * view and of a shop with a single store view: there it is the store's own
+     * text, not a fallback, so it is always shown. Every other store view
+     * shows it only with "Fall back to the default text" on; with it off,
+     * an entry not translated for that store view is left out.
+     *
+     * Public on purpose: the storefront blocks and the AI Visibility markup
+     * both ask this one method, so the page and its structured data list the
+     * same entries.
+     *
+     * @param int $storeId
+     * @return bool
+     */
+    public function useDefaultText(int $storeId): bool
+    {
+        if ($this->fallbackToDefault($storeId)) {
+            return true;
+        }
+
+        try {
+            if ($this->storeManager->hasSingleStore()) {
+                return true;
+            }
+
+            $store = $this->storeManager->getStore($storeId);
+            $website = $this->storeManager->getWebsite($store->getWebsiteId());
+            $default = $website->getDefaultStore();
+
+            return is_object($default) && (int) $default->getId() === $storeId;
+        } catch (\Exception $e) {
+            return true;
+        }
     }
 
     /**

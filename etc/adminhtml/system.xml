@@ -53,7 +53,7 @@
                        showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Fall back to the default text</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <comment>When a store view has no text of its own, show the default store's text rather than nothing.</comment>
+                    <comment>When a store view has no text of its own, show the default store's text rather than nothing. Each website's default store view always shows the default text.</comment>
                 </field>
                 <field id="heading" translate="label comment" type="text" sortOrder="60"
                        showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">

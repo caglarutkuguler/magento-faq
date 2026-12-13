@@ -16,7 +16,9 @@ Free and open source (MIT), by [megventure.com](https://megventure.com).
 - **A FAQ page** at `/faq` lists everything you have published.
 - **Per store view text.** Each entry carries one question and answer per store
   view, with the default store's text as a fallback, so a shop in eight
-  languages does not need eight sets of entries.
+  languages does not need eight sets of entries. Switch *Fall back to the
+  default text* off to show, in each store view, only the entries translated
+  for it (the website's default store view always shows the default text).
 
 Everything is rendered server-side, in plain `<details>` elements with no
 JavaScript. That matters twice over: a crawler that does not run scripts still

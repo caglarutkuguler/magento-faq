@@ -69,7 +69,7 @@ class ProductFaq extends AbstractProduct
         }
 
         $collection = $this->collectionFactory->create();
-        $collection->addStoreText($this->config->fallbackToDefault($storeId) ? $storeId : $storeId)
+        $collection->addStoreText($storeId, $this->config->useDefaultText($storeId))
             ->addActiveFilter()
             ->addProductFilter((int) $product->getId(), $this->config->showSharedOnProduct($storeId))
             ->addHasTextFilter();

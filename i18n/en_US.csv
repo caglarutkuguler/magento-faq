@@ -47,6 +47,6 @@
 "Open the first entry","Open the first entry"
 "The rest start collapsed. All of them are in the HTML either way.","The rest start collapsed. All of them are in the HTML either way."
 "Fall back to the default text","Fall back to the default text"
-"When a store view has no text of its own, show the default store's text rather than nothing.","When a store view has no text of its own, show the default store's text rather than nothing."
+"When a store view has no text of its own, show the default store's text rather than nothing. Each website's default store view always shows the default text.","When a store view has no text of its own, show the default store's text rather than nothing. Each website's default store view always shows the default text."
 "Heading","Heading"
 "Shown above the entries on both the product page and the FAQ page.","Shown above the entries on both the product page and the FAQ page."

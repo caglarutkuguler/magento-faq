@@ -66,16 +66,37 @@ class Collection extends AbstractCollection
      * what makes a partly translated entry show its translated question and
      * still fall back for the answer.
      *
+     * Without the fallback (Config::useDefaultText() false for this store
+     * view) only the store view's own row counts: an entry with no text for
+     * it is dropped by addHasTextFilter().
+     *
      * @param int $storeId
+     * @param bool $fallbackToDefault
      * @return $this
      */
-    public function addStoreText(int $storeId): self
+    public function addStoreText(int $storeId, bool $fallbackToDefault = true): self
     {
         if ($this->getFlag('store_text_joined')) {
             return $this;
         }
 
         $valueTable = $this->getTable(EntryResource::VALUE_TABLE);
+
+        if (!$fallbackToDefault) {
+            $this->getSelect()->joinLeft(
+                ['store_value' => $valueTable],
+                'store_value.entity_id = main_table.entity_id AND store_value.store_id = '
+                . (int) $storeId,
+                [
+                    'question' => 'store_value.question',
+                    'answer' => 'store_value.answer',
+                ]
+            );
+            $this->setFlag('store_text_joined', true);
+            $this->setFlag('store_text_own_only', true);
+
+            return $this;
+        }
 
         $this->getSelect()
             ->joinLeft(
@@ -143,10 +164,11 @@ class Collection extends AbstractCollection
      */
     public function addHasTextFilter(): self
     {
-        $this->getSelect()->where(
-            'COALESCE(store_value.question, default_value.question) IS NOT NULL AND '
-            . "COALESCE(store_value.question, default_value.question) != ''"
-        );
+        $question = $this->getFlag('store_text_own_only')
+            ? 'store_value.question'
+            : 'COALESCE(store_value.question, default_value.question)';
+
+        $this->getSelect()->where($question . ' IS NOT NULL AND ' . $question . " != ''");
 
         return $this;
     }

@@ -47,6 +47,6 @@
 "Open the first entry","Het eerste item open tonen"
 "The rest start collapsed. All of them are in the HTML either way.","De rest begint dichtgeklapt. Ze staan hoe dan ook allemaal in de HTML."
 "Fall back to the default text","Terugvallen op de standaardtekst"
-"When a store view has no text of its own, show the default store's text rather than nothing.","Heeft een store view geen eigen tekst, toon dan die van de standaardwinkel in plaats van niets."
+"When a store view has no text of its own, show the default store's text rather than nothing. Each website's default store view always shows the default text.","Heeft een store view geen eigen tekst, toon dan die van de standaardwinkel in plaats van niets. De standaard store view van elke website toont altijd de standaardtekst."
 "Heading","Kop"
 "Shown above the entries on both the product page and the FAQ page.","Verschijnt boven de items, zowel op de productpagina als op de FAQ-pagina."

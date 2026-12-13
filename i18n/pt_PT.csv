@@ -47,6 +47,6 @@
 "Open the first entry","Abrir a primeira entrada"
 "The rest start collapsed. All of them are in the HTML either way.","As restantes começam fechadas. De qualquer forma, estão todas no HTML."
 "Fall back to the default text","Recorrer ao texto predefinido"
-"When a store view has no text of its own, show the default store's text rather than nothing.","Quando uma vista de loja não tem texto próprio, mostrar o da loja predefinida em vez de nada."
+"When a store view has no text of its own, show the default store's text rather than nothing. Each website's default store view always shows the default text.","Quando uma vista de loja não tem texto próprio, mostrar o da loja predefinida em vez de nada. A vista de loja predefinida de cada website mostra sempre o texto predefinido."
 "Heading","Título"
 "Shown above the entries on both the product page and the FAQ page.","Aparece acima das entradas, tanto na página de produto como na de FAQ."

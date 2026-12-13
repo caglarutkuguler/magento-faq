@@ -54,7 +54,7 @@ class FaqPage extends Template
         $storeId = (int) $this->_storeManager->getStore()->getId();
 
         $collection = $this->collectionFactory->create();
-        $collection->addStoreText($storeId)
+        $collection->addStoreText($storeId, $this->config->useDefaultText($storeId))
             ->addActiveFilter()
             ->addHasTextFilter();
         $collection->getSelect()->order(

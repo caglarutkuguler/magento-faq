@@ -47,6 +47,6 @@
 "Open the first entry","İlk kaydı açık başlat"
 "The rest start collapsed. All of them are in the HTML either way.","Diğerleri kapalı başlar. Her durumda hepsi HTML içindedir."
 "Fall back to the default text","Varsayılan metne geri dön"
-"When a store view has no text of its own, show the default store's text rather than nothing.","Bir mağaza görünümünün kendi metni yoksa boş bırakmak yerine varsayılan mağazanın metnini göster."
+"When a store view has no text of its own, show the default store's text rather than nothing. Each website's default store view always shows the default text.","Bir mağaza görünümünün kendi metni yoksa boş bırakmak yerine varsayılan mağazanın metnini göster. Her web sitesinin varsayılan mağaza görünümü varsayılan metni her zaman gösterir."
 "Heading","Başlık"
 "Shown above the entries on both the product page and the FAQ page.","Hem ürün sayfasında hem SSS sayfasında kayıtların üstünde görünür."

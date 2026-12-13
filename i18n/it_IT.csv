@@ -47,6 +47,6 @@
 "Open the first entry","Apri la prima voce"
 "The rest start collapsed. All of them are in the HTML either way.","Le altre restano chiuse. In ogni caso sono tutte nell'HTML."
 "Fall back to the default text","Ripiega sul testo predefinito"
-"When a store view has no text of its own, show the default store's text rather than nothing.","Quando una vista negozio non ha un testo proprio, mostrare quello del negozio predefinito invece di niente."
+"When a store view has no text of its own, show the default store's text rather than nothing. Each website's default store view always shows the default text.","Quando una vista negozio non ha un testo proprio, mostrare quello del negozio predefinito invece di niente. La vista negozio predefinita di ogni sito web mostra sempre il testo predefinito."
 "Heading","Titolo"
 "Shown above the entries on both the product page and the FAQ page.","Compare sopra le voci, sia sulla scheda prodotto sia sulla pagina FAQ."
