@@ -24,7 +24,7 @@ reads the answers, and so does an assistant summarising your page.
 
 ## Requirements
 
-- Magento Open Source / Adobe Commerce 2.4.6–2.4.8, PHP 8.1–8.4 (tested: 2.4.6-p15, 2.4.7-p10, 2.4.8-p5)
+- Magento Open Source / Adobe Commerce 2.4.6–2.4.8, PHP 8.1–8.5 (tested: 2.4.6-p15, 2.4.7-p10, 2.4.8-p5; PHP 8.5: static checks)
 
 ## Installing
 

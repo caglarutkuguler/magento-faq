@@ -4,6 +4,11 @@ All notable changes to Megventure_Faq are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [semantic versioning](https://semver.org/).
 
+## [1.1.3] — 2026-12-13
+
+### Changed
+- PHP 8.5 support: the PHP requirement is now 8.1–8.5 (code checked on PHP 8.5).
+
 ## [1.1.2] — 2026-12-06
 
 ### Changed

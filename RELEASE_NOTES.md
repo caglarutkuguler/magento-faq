@@ -2,6 +2,11 @@
 
 _Only customer-relevant changes are listed. Internal refactoring, tests and housekeeping are omitted._
 
+## 1.1.3 — 2026-12-13
+
+### Improved
+- PHP 8.5 support: the PHP requirement is now 8.1–8.5 (code checked on PHP 8.5)
+
 ## 1.1.2 — 2026-12-06
 
 ### Improved
@@ -11,8 +16,3 @@ _Only customer-relevant changes are listed. Internal refactoring, tests and hous
 
 ### Fixed
 - A store view added after installation (a second storefront on another theme) answered 404 on /faq. The address is now published for new store views as they are created
-
-## 1.1.0 — 2026-11-24
-
-### New
-- Hyvä compatibility: FAQ page uses a one-column layout; heading, answer and link styles restated for Hyvä
