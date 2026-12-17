@@ -2,6 +2,11 @@
 
 _Only customer-relevant changes are listed. Internal refactoring, tests and housekeeping are omitted._
 
+## 1.1.5 — 2026-12-17
+
+### Fixed
+- Stores > Configuration no longer fails with an error page (HTTP 500) when Product FAQ is the only MEG Venture extension in the store. The Product FAQ settings were placed under the MEG Venture tab, but only the other MEG Venture extensions defined that tab, so a store without them could not open the Configuration page. Product FAQ now defines the tab itself, with the same name and position as the other MEG Venture extensions; the Configuration page and Stores > Configuration > MEG Venture > Product FAQ open with or without other MEG Venture extensions
+
 ## 1.1.4 — 2026-12-13
 
 ### Fixed
@@ -11,8 +16,3 @@ _Only customer-relevant changes are listed. Internal refactoring, tests and hous
 
 ### Improved
 - PHP 8.5 support: the PHP requirement is now 8.1–8.5 (code checked on PHP 8.5)
-
-## 1.1.2 — 2026-12-06
-
-### Improved
-- PHP 8.1 support (Magento 2.4.6); compatibility statement: Magento Open Source / Adobe Commerce 2.4.6–2.4.8, PHP 8.1–8.4 (tested: 2.4.6-p15, 2.4.7-p10, 2.4.8-p5)

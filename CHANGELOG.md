@@ -4,6 +4,14 @@ All notable changes to Megventure_Faq are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [semantic versioning](https://semver.org/).
 
+## [1.1.5] — 2026-12-17
+
+### Fixed
+- Stores > Configuration no longer fails with an error page (HTTP 500) when Product FAQ is the only MEG Venture extension in the store. The Product FAQ settings were placed under the MEG Venture tab, but only the other MEG Venture extensions defined that tab, so a store without them could not open the Configuration page. Product FAQ now defines the tab itself, with the same name and position as the other MEG Venture extensions; the Configuration page and Stores > Configuration > MEG Venture > Product FAQ open with or without other MEG Venture extensions.
+
+### Notes
+- Adobe Commerce Marketplace technical review (Magento Open Source 2.4.9, PHP 8.5) reported `Warning: Undefined array key "id"` in `Magento\Config\Model\Config\Structure\Element\Iterator` line 63. Reproduced on 2.4.9 / PHP 8.5 with Product FAQ alone; after the fix the Configuration page and the Product FAQ section load (HTTP 200), alone and together with 13 other MEG Venture extensions.
+
 ## [1.1.4] — 2026-12-13
 
 ### Fixed
