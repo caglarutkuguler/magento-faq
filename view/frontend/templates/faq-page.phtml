@@ -9,10 +9,16 @@
  * then each category set, then each product. One group only is shown as a
  * plain list; several are collapsible rows with the first one open. Plain
  * <details> elements: no JavaScript, everything in the HTML.
+ *
+ * The search box (1.2.2) works in the browser only, on the HTML the server
+ * already sent: the list and the FAQPage markup stay the same. It is printed
+ * hidden and js/faq-search.js shows it, so a visitor without JavaScript gets
+ * the full list and no box that does nothing.
  */
 $groups = $block->getGroups();
 $openFirst = $block->openFirst();
 $linkText = $escaper->escapeHtml(__('Go to the product page'));
+$noResults = __('No results. Try a different word, or clear the search to see every question.');
 $item = static function ($entry, bool $open) use ($escaper): string {
     $tags = ['a', 'br', 'strong', 'em', 'ul', 'ol', 'li', 'p'];
 
@@ -24,6 +30,33 @@ $item = static function ($entry, bool $open) use ($escaper): string {
 ?>
 <?php if ($groups): ?>
     <section class="megventure-faq megventure-faq--page">
+        <form class="megventure-faq__search" role="search" hidden data-megventure-faq-search>
+            <label class="megventure-faq__search-label" for="megventure-faq-q">
+                <?= $escaper->escapeHtml(__('Search the questions and answers')) ?>
+            </label>
+            <div class="megventure-faq__search-box">
+                <svg class="megventure-faq__search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M15.5 15.5 20 20" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round"/>
+                </svg>
+                <input type="search" class="megventure-faq__search-input input-text form-input"
+                       id="megventure-faq-q" name="q" maxlength="100" autocomplete="off"
+                       autocapitalize="off" spellcheck="false"
+                       placeholder="<?= $escaper->escapeHtmlAttr(__('Type a word, a product name or a question')) ?>">
+                <button type="button" class="megventure-faq__search-clear" hidden
+                        aria-label="<?= $escaper->escapeHtmlAttr(__('Clear the search')) ?>">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <p class="megventure-faq__search-status" role="status" aria-live="polite"
+               data-one="<?= $escaper->escapeHtmlAttr(__('1 result')) ?>"
+               data-many="<?= $escaper->escapeHtmlAttr(__('%1 results')) ?>"
+               data-none="<?= $escaper->escapeHtmlAttr($noResults) ?>"></p>
+        </form>
         <?php if (count($groups) === 1): ?>
             <?php $group = $groups[0]; ?>
             <?php foreach ($group['entries'] as $i => $entry): ?>
@@ -42,7 +75,8 @@ $item = static function ($entry, bool $open) use ($escaper): string {
                              <?= $g === 0 ? 'open' : '' ?>>
                         <summary class="megventure-faq__group-title">
                             <span class="megventure-faq__group-name"><?= $escaper->escapeHtml($group['title']) ?></span>
-                            <span class="megventure-faq__group-count"><?= count($group['entries']) ?></span>
+                            <span class="megventure-faq__group-count"
+                                  data-count="<?= count($group['entries']) ?>"><?= count($group['entries']) ?></span>
                         </summary>
                         <div class="megventure-faq__group-body">
                             <?php foreach ($group['entries'] as $i => $entry): ?>
@@ -60,5 +94,7 @@ $item = static function ($entry, bool $open) use ($escaper): string {
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
+        <script src="<?= $escaper->escapeUrl($block->getViewFileUrl('Megventure_Faq::js/faq-search.js')) ?>"
+                defer></script>
     </section>
 <?php endif; ?>

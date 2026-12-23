@@ -4,6 +4,16 @@ All notable changes to Megventure_Faq are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [semantic versioning](https://semver.org/).
 
+## [1.2.2] — 2026-12-23
+
+### Added
+- Search box on the FAQ page, as in PrestaShop Product FAQ: it searches the questions, the answers and the group titles (a matching shop, category or product title brings its whole group), case-insensitive, from 2 characters. Matches are highlighted; up to 10 matching answers open; groups with a match open and show how many matched, the others hide; "No results. Try a different word, or clear the search to see every question." when nothing matches. Clearing the box restores the page as it was. The search is kept in the address (`?q=`) and applied when the page is opened with it.
+- The search runs in the browser only, on the page as the server sent it, in plain JavaScript (no RequireJS, jQuery or Alpine), so it works the same on Luma and Hyva. The page's HTML list and the FAQPage markup do not change. Without JavaScript the box is not shown and the full list stays.
+
+### Notes
+- New file `view/frontend/web/js/faq-search.js`, loaded by `faq-page.phtml` only when the page has entries. Run `setup:static-content:deploy` in production mode.
+- New texts in 9 languages.
+
 ## [1.2.1] — 2026-12-23
 
 ### Changed

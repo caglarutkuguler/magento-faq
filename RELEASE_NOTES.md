@@ -2,6 +2,12 @@
 
 _Only customer-relevant changes are listed. Internal refactoring, tests and housekeeping are omitted._
 
+## 1.2.2 — 2026-12-23
+
+### New
+- Search box on the FAQ page, as in PrestaShop Product FAQ: it searches the questions, the answers and the group titles (a matching shop, category or product title brings its whole group), case-insensitive, from 2 characters. Matches are highlighted; up to 10 matching answers open; groups with a match open and show how many matched, the others hide; "No results. Try a different word, or clear the search to see every question." when nothing matches. Clearing the box restores the page as it was. The search is kept in the address (`?q=`) and applied when the page is opened with it
+- The search runs in the browser only, on the page as the server sent it, in plain JavaScript (no RequireJS, jQuery or Alpine), so it works the same on Luma and Hyva. The page's HTML list and the FAQPage markup do not change. Without JavaScript the box is not shown and the full list stays
+
 ## 1.2.1 — 2026-12-23
 
 ### Improved
@@ -19,9 +25,3 @@ _Only customer-relevant changes are listed. Internal refactoring, tests and hous
 - Import / Export (Content > Elements > Product FAQ Import / Export, also a button on the grid): CSV export of every entry, one row per entry and store view with text of its own (entry_id, store_id, question, answer, product_id, category_ids, position, is_active), a sample file, and import with a check-only mode, row-by-row report and a spreadsheet formula guard
 - Troubleshooting (Content > Elements > Product FAQ Troubleshooting, also a button on the grid): health checks (category table, settings per store view, entries pointing at deleted categories or products, entries without default text, AI Visibility version, theme) and a probe that lists what one product page shows and why
 - `Model/EntryList` builds the lists for the product block and the FAQ page. Megventure AI Visibility 1.4.6 and later read their FAQPage markup from it, so the markup names the same entries in the same order as the page
-
-## 1.1.6 — 2026-12-23
-
-### Fixed
-- Saving a new FAQ entry in Content > Elements > Product FAQ no longer fails with "The FAQ entry could not be saved: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'megventure_faq.MAX(position) + 1'". The query that finds the next free position now passes MAX(position) + 1 to the database as an expression, so new entries save on Magento 2.4.9
-- A Position typed for a new entry is kept. Before, a new entry was always placed at the end of its list; it still is when the Position field is left empty

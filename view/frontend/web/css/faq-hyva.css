@@ -29,6 +29,11 @@
     list-style: decimal;
 }
 
+.megventure-faq .megventure-faq__search-input {
+    border: 1px solid rgba(0, 0, 0, .25);
+    border-radius: .375rem;
+}
+
 .megventure-faq__group-title {
     font-size: 1.125rem;
     font-weight: 600;

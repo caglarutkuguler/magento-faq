@@ -70,6 +70,103 @@
     margin-bottom: 0;
 }
 
+/* The search script hides rows with the hidden attribute; a theme's own display
+   rule on details or div would otherwise beat the browser's default. */
+.megventure-faq--page [hidden] {
+    display: none !important;
+}
+
+/* FAQ page search box (shown by js/faq-search.js). */
+.megventure-faq__search {
+    margin: 0 0 1.25rem;
+}
+
+.megventure-faq__search-label {
+    display: block;
+    margin: 0 0 .5rem;
+    font-weight: 600;
+}
+
+.megventure-faq__search-box {
+    position: relative;
+}
+
+.megventure-faq__search-icon {
+    position: absolute;
+    top: 50%;
+    left: .9rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    opacity: .55;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.megventure-faq .megventure-faq__search-input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    margin: 0;
+    padding-left: 2.6rem;
+    padding-right: 2.8rem;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.megventure-faq__search-input::-webkit-search-decoration,
+.megventure-faq__search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.megventure-faq__search-clear {
+    position: absolute;
+    top: 50%;
+    right: .45rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    opacity: .6;
+    cursor: pointer;
+    box-shadow: none;
+    transform: translateY(-50%);
+}
+
+.megventure-faq__search-clear:hover,
+.megventure-faq__search-clear:focus-visible {
+    opacity: 1;
+    background: rgba(0, 0, 0, .05);
+}
+
+.megventure-faq__search-clear svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Reserved even when empty, so the list does not jump on the first keystroke. */
+.megventure-faq__search-status {
+    min-height: 1.4em;
+    margin: .5rem 0 0;
+    font-size: .92rem;
+    opacity: .75;
+}
+
+.megventure-faq__mark {
+    padding: 0 .08em;
+    border-radius: .15em;
+    color: inherit;
+    background: #fff1a3;
+}
+
 /* FAQ page groups: shared answers, category sets, products. */
 .megventure-faq__groups {
     border-top: 1px solid rgba(0, 0, 0, .12);
@@ -147,6 +244,10 @@
     .megventure-faq__answer,
     .megventure-faq__group-body {
         display: block !important;
+    }
+
+    .megventure-faq__search {
+        display: none !important;
     }
 
     .megventure-faq__question::after {
