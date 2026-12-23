@@ -237,10 +237,15 @@ namespace {
     $c->addStoreText(2, false)->addStoreText(2, true);
     ok(count($c->joins) === 1, 'the join is added once');
 
-    echo "\n3) blocks pass the decision on\n";
-    foreach (['Block/ProductFaq.php', 'Block/FaqPage.php'] as $file) {
+    echo "\n3) the entry list passes the decision on (1.2.0: both blocks read Model/EntryList)\n";
+    $list = (string) file_get_contents($root . '/Model/EntryList.php');
+    ok(
+        substr_count($list, 'addStoreText($storeId, $this->config->useDefaultText($storeId))') === 2,
+        'Model/EntryList.php passes useDefaultText() for the product page and the FAQ page'
+    );
+    foreach (['Block/ProductFaq.php' => 'forProduct(', 'Block/FaqPage.php' => 'forFaqPage('] as $file => $call) {
         $src = (string) file_get_contents($root . '/' . $file);
-        ok(str_contains($src, 'addStoreText($storeId, $this->config->useDefaultText($storeId))'), $file . ' passes useDefaultText()');
+        ok(str_contains($src, '$this->entryList->' . $call), $file . ' reads its entries from EntryList');
     }
     $product = (string) file_get_contents($root . '/Block/ProductFaq.php');
     ok(!str_contains($product, '? $storeId : $storeId'), 'the no-op ternary is gone');

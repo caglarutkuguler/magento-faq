@@ -20,6 +20,7 @@ use Megventure\Faq\Api\EntryRepositoryInterface;
 use Megventure\Faq\Model\Entry;
 use Megventure\Faq\Model\EntryFactory;
 use Megventure\Faq\Model\ResourceModel\Entry as EntryResource;
+use Megventure\Faq\Model\ScopeValidator;
 
 /**
  * Saves an entry.
@@ -33,12 +34,14 @@ class Save extends Action implements HttpPostActionInterface
      * @param EntryRepositoryInterface $entryRepository
      * @param EntryFactory $entryFactory
      * @param EntryResource $entryResource
+     * @param ScopeValidator $scopeValidator
      */
     public function __construct(
         Context $context,
         private readonly EntryRepositoryInterface $entryRepository,
         private readonly EntryFactory $entryFactory,
-        private readonly EntryResource $entryResource
+        private readonly EntryResource $entryResource,
+        private readonly ScopeValidator $scopeValidator
     ) {
         parent::__construct($context);
     }
@@ -115,7 +118,7 @@ class Save extends Action implements HttpPostActionInterface
     }
 
     /**
-     * Copy the posted values onto the entry, rejecting an empty question.
+     * Copy the posted values onto the entry, rejecting an empty question and a product with categories.
      *
      * @param Entry $entry
      * @param array $data
@@ -130,6 +133,17 @@ class Save extends Action implements HttpPostActionInterface
         }
 
         $productId = (int) ($data['product_id'] ?? 0);
+
+        // Categories are global, like the product ID: the same list whichever
+        // store view the entry is edited in. An empty selection posts nothing,
+        // which here means "no categories".
+        if ($this->entryResource->hasCategoryTable()) {
+            $entry->setCategoryIds($this->scopeValidator->validate($productId, $data['category_ids'] ?? []));
+        } elseif (!empty($data['category_ids'])) {
+            throw new LocalizedException(__(
+                'Categories cannot be saved yet: run bin/magento setup:upgrade to finish installing Product FAQ 1.2.0.'
+            ));
+        }
 
         $entry->setQuestion($question);
         $entry->setAnswer(trim((string) ($data['answer'] ?? '')));

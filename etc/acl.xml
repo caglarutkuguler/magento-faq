@@ -18,6 +18,10 @@
                                       translate="title" sortOrder="10"/>
                             <resource id="Megventure_Faq::entry_delete" title="Delete FAQ Entry"
                                       translate="title" sortOrder="20"/>
+                            <resource id="Megventure_Faq::transfer" title="Import / Export FAQ Entries"
+                                      translate="title" sortOrder="30"/>
+                            <resource id="Megventure_Faq::troubleshooting" title="Product FAQ Troubleshooting"
+                                      translate="title" sortOrder="40"/>
                         </resource>
                     </resource>
                 </resource>

@@ -13,6 +13,12 @@ Free and open source (MIT), by [megventure.com](https://megventure.com).
   looking at.
 - **Product entries** appear on that one product page only, above the shared
   ones.
+- **Category entries** (product ID 0 with one or more categories) appear only on
+  products in those categories, between the product's own entries and the
+  shared ones. *Hide shared answers in these categories* leaves the shared
+  entries out for products in the chosen categories — useful when one part of
+  the catalogue needs its own set of answers. Subcategories are not included by
+  themselves.
 - **A FAQ page** at `/faq` lists everything you have published.
 - **Per store view text.** Each entry carries one question and answer per store
   view, with the default store's text as a fallback, so a shop in eight
@@ -26,7 +32,7 @@ reads the answers, and so does an assistant summarising your page.
 
 ## Requirements
 
-- Magento Open Source / Adobe Commerce 2.4.6–2.4.8, PHP 8.1–8.5 (tested: 2.4.6-p15, 2.4.7-p10, 2.4.8-p5; PHP 8.5: static checks)
+- Magento Open Source / Adobe Commerce 2.4.6–2.4.9, PHP 8.1–8.5 (tested: 2.4.6-p15, 2.4.7-p10, 2.4.8-p5, 2.4.9 on PHP 8.5)
 
 ## Installing
 
@@ -47,11 +53,19 @@ In production mode, also run `bin/magento setup:di:compile` and
 
 **Content → Product FAQ** lists your entries. Add one, write the question and
 the answer, and leave Product ID at 0 unless the entry belongs to a single
-product.
+product. To show an entry only in part of the catalogue, leave Product ID at 0
+and choose its categories; an entry cannot have both a product and categories.
 
-**Stores → Configuration → Megventure → Product FAQ** controls where the
-entries appear, the heading above them, whether the first one starts open, and
-whether a store view without its own text falls back to the default.
+**Import / Export** (button on the grid) downloads every entry as CSV — one row
+per entry and store view, with columns `entry_id, store_id, question, answer,
+product_id, category_ids, position, is_active` — and imports the file back,
+with a check-only mode and a row-by-row report. **Troubleshooting** checks the
+installation and the settings, and shows what one product page lists and why.
+
+**Stores → Configuration → MEG Venture → Product FAQ** controls where the
+entries appear (including *Hide shared answers in these categories*), the
+heading above them, whether the first one starts open, and whether a store view
+without its own text falls back to the default.
 
 The `/faq` page is created as a URL rewrite at install. If your shop already
 has a CMS page on `/faq`, the rewrite is skipped and your page is left alone —
@@ -64,7 +78,9 @@ This module deliberately emits no `FAQPage` markup. Our
 entries and publishes the schema alongside the rest of a shop's structured
 data, which keeps one module in charge of what search engines and assistants
 are told. Install both and it happens on its own; install this one alone and
-you still get the content, just without the markup.
+you still get the content, just without the markup. AI Visibility 1.4.6 and
+later take the list from this module (`Model/EntryList`), so the markup follows
+category entries and hidden shared answers exactly as the page does.
 
 Note that Google retired FAQ rich results in May 2026. The markup is still
 valid schema and is still read by other consumers — it just no longer wins you

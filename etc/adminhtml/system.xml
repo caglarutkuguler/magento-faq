@@ -40,6 +40,14 @@
                     <comment>A shared entry is one with product ID 0. Turn this off to show only entries written for the product itself.</comment>
                     <depends><field id="on_product">1</field></depends>
                 </field>
+                <field id="hide_shared_categories" translate="label comment" type="multiselect" sortOrder="25"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Hide shared answers in these categories</label>
+                    <source_model>Megventure\Faq\Model\Source\Category</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <comment>Products in these categories show only their own entries and the entries limited to their categories. Subcategories are not included; select each one. The FAQ page is not affected.</comment>
+                    <depends><field id="on_product">1</field></depends>
+                </field>
                 <field id="faq_page" translate="label comment" type="select" sortOrder="30"
                        showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Publish the FAQ page</label>

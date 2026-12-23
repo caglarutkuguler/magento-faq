@@ -11,6 +11,7 @@ namespace Megventure\Faq\Model\ResourceModel\Entry;
 
 use Magento\Framework\Model\ResourceModel\Db\Collection\AbstractCollection;
 use Megventure\Faq\Model\Entry as EntryModel;
+use Megventure\Faq\Model\ProductScope;
 use Megventure\Faq\Model\ResourceModel\Entry as EntryResource;
 
 /**
@@ -149,6 +150,58 @@ class Collection extends AbstractCollection
         $this->getSelect()->order(
             [new \Zend_Db_Expr('main_table.product_id = 0 ASC'), 'main_table.position ASC', 'main_table.entity_id ASC']
         );
+
+        return $this;
+    }
+
+    /**
+     * Entries for one product page, with category limits (1.2.0).
+     *
+     * The product's own entries, then the entries limited to a category the
+     * product is in, then the shared entries - the last group only when
+     * $includeShared is true and the product is in none of
+     * $hiddenCategoryIds. See ProductScope for the rules.
+     *
+     * @param int $productId
+     * @param bool $includeShared
+     * @param int[] $hiddenCategoryIds
+     * @return $this
+     */
+    public function addProductScope(int $productId, bool $includeShared = true, array $hiddenCategoryIds = []): self
+    {
+        $categoryTable = $this->getTable(EntryResource::CATEGORY_TABLE);
+
+        $this->getSelect()->where((new ProductScope())->where(
+            $categoryTable,
+            $this->getTable('catalog_category_product'),
+            $productId,
+            $includeShared,
+            $hiddenCategoryIds
+        ));
+        $this->getSelect()->order(array_map(
+            static fn (string $term): \Zend_Db_Expr => new \Zend_Db_Expr($term),
+            (new ProductScope())->order($categoryTable)
+        ));
+
+        return $this;
+    }
+
+    /**
+     * FAQ page order: shared entries, then each category's entries, then product entries.
+     *
+     * @param bool $categoryScope Whether the category table can be read
+     * @return $this
+     */
+    public function addPageOrder(bool $categoryScope = false): self
+    {
+        $terms = $categoryScope
+            ? (new ProductScope())->pageOrder($this->getTable(EntryResource::CATEGORY_TABLE))
+            : ['main_table.product_id != 0 ASC', 'main_table.position ASC', 'main_table.entity_id ASC'];
+
+        $this->getSelect()->order(array_map(
+            static fn (string $term): \Zend_Db_Expr => new \Zend_Db_Expr($term),
+            $terms
+        ));
 
         return $this;
     }

@@ -14,7 +14,7 @@ use Magento\Catalog\Block\Product\Context;
 use Magento\Catalog\Model\Product;
 use Megventure\Faq\Model\Config;
 use Megventure\Faq\Model\Entry;
-use Megventure\Faq\Model\ResourceModel\Entry\CollectionFactory;
+use Megventure\Faq\Model\EntryList;
 
 /**
  * The FAQ block on a product page.
@@ -32,13 +32,13 @@ class ProductFaq extends AbstractProduct
 
     /**
      * @param Context $context
-     * @param CollectionFactory $collectionFactory
+     * @param EntryList $entryList
      * @param Config $config
      * @param array $data
      */
     public function __construct(
         Context $context,
-        private readonly CollectionFactory $collectionFactory,
+        private readonly EntryList $entryList,
         private readonly Config $config,
         array $data = []
     ) {
@@ -46,7 +46,7 @@ class ProductFaq extends AbstractProduct
     }
 
     /**
-     * Published entries for this product, shared ones included when allowed.
+     * Published entries for this product: its own, its categories', then the shared ones when allowed.
      *
      * @return Entry[]
      */
@@ -58,25 +58,13 @@ class ProductFaq extends AbstractProduct
 
         $this->entries = [];
 
-        $storeId = (int) $this->_storeManager->getStore()->getId();
-        if (!$this->config->showOnProduct($storeId)) {
-            return $this->entries;
-        }
-
         $product = $this->getProduct();
         if (!$product instanceof Product || !$product->getId()) {
             return $this->entries;
         }
 
-        $collection = $this->collectionFactory->create();
-        $collection->addStoreText($storeId, $this->config->useDefaultText($storeId))
-            ->addActiveFilter()
-            ->addProductFilter((int) $product->getId(), $this->config->showSharedOnProduct($storeId))
-            ->addHasTextFilter();
-
-        /** @var Entry[] $items */
-        $items = array_values($collection->getItems());
-        $this->entries = $items;
+        $storeId = (int) $this->_storeManager->getStore()->getId();
+        $this->entries = $this->entryList->forProduct((int) $product->getId(), $storeId);
 
         return $this->entries;
     }

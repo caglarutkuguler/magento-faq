@@ -9,6 +9,7 @@
             <display>
                 <on_product>1</on_product>
                 <shared_on_product>1</shared_on_product>
+                <hide_shared_categories/>
                 <faq_page>1</faq_page>
                 <open_first>1</open_first>
                 <fallback_to_default>1</fallback_to_default>

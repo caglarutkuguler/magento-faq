@@ -124,11 +124,34 @@
             <settings>
                 <dataType>number</dataType>
                 <label translate="true">Product ID</label>
-                <notice translate="true">Leave at 0 to show this entry on every product page. Enter a product ID to attach it to that one product.</notice>
+                <notice translate="true">Leave at 0 to show this entry on every product page, or on the products of the categories chosen below. Enter a product ID to attach it to that one product.</notice>
                 <validation>
                     <rule name="validate-digits" xsi:type="boolean">true</rule>
                 </validation>
             </settings>
+        </field>
+
+        <field name="category_ids" sortOrder="45" formElement="multiselect">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">entry</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Categories</label>
+                <notice translate="true">Only for an entry with Product ID 0. The entry then shows only on products in these categories, below the product's own entries and above the shared ones. Subcategories are not included; select each one. Leave empty for a shared entry.</notice>
+                <validation>
+                    <rule name="megventure-faq-scope" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="Megventure\Faq\Model\Source\Category"/>
+                    </settings>
+                </multiselect>
+            </formElements>
         </field>
 
         <field name="position" sortOrder="50" formElement="input">
@@ -140,7 +163,7 @@
             <settings>
                 <dataType>number</dataType>
                 <label translate="true">Position</label>
-                <notice translate="true">Lower numbers appear first. Product-specific entries always sort above shared ones.</notice>
+                <notice translate="true">Lower numbers appear first. On a product page the product's own entries come first, then the entries limited to its categories, then the shared ones.</notice>
                 <validation>
                     <rule name="validate-digits" xsi:type="boolean">true</rule>
                 </validation>

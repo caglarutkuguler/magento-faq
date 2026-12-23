@@ -25,6 +25,8 @@ class Config
     private const XML_OPEN_FIRST = 'megventure_faq/display/open_first';
     private const XML_FALLBACK = 'megventure_faq/display/fallback_to_default';
     private const XML_HEADING = 'megventure_faq/display/heading';
+    private const XML_HIDE_SHARED_CATEGORIES = 'megventure_faq/display/hide_shared_categories';
+    private const XML_CATEGORY_SCOPE = 'megventure_faq/internal/category_scope';
 
     /**
      * @param ScopeConfigInterface $scopeConfig
@@ -67,6 +69,37 @@ class Config
     public function showSharedOnProduct(?int $storeId = null): bool
     {
         return $this->flag(self::XML_SHARED_ON_PRODUCT, $storeId);
+    }
+
+    /**
+     * Categories whose products show no shared entries ("Hide shared answers in these categories").
+     *
+     * Products in these categories still show their own entries and the
+     * entries limited to their categories. Subcategories are not included.
+     *
+     * @param int|null $storeId
+     * @return int[]
+     */
+    public function getHiddenSharedCategoryIds(?int $storeId = null): array
+    {
+        return (new ProductScope())->cleanIds((string) $this->scopeConfig->getValue(
+            self::XML_HIDE_SHARED_CATEGORIES,
+            ScopeInterface::SCOPE_STORE,
+            $storeId
+        ));
+    }
+
+    /**
+     * Whether the category table exists and setup:upgrade has run for it.
+     *
+     * Set by the EnableCategoryScope data patch. Until then every query is the
+     * one 1.1.6 made, so copying the files before setup:upgrade breaks nothing.
+     *
+     * @return bool
+     */
+    public function isCategoryScopeReady(): bool
+    {
+        return $this->scopeConfig->isSetFlag(self::XML_CATEGORY_SCOPE);
     }
 
     /**

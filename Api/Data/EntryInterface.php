@@ -13,7 +13,9 @@ namespace Megventure\Faq\Api\Data;
  * One question and its answer.
  *
  * A shared entry (product id 0) is shown on every product page; an entry
- * attached to a product is shown only there.
+ * attached to a product is shown only there. An entry with product id 0 can
+ * also be limited to categories (CATEGORY_IDS): it then shows only on
+ * products in one of them.
  */
 interface EntryInterface
 {
@@ -26,6 +28,7 @@ interface EntryInterface
     public const QUESTION = 'question';
     public const ANSWER = 'answer';
     public const STORE_ID = 'store_id';
+    public const CATEGORY_IDS = 'category_ids';
 
     /**
      * The entry's own id, null before it has ever been saved.

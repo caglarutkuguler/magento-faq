@@ -131,12 +131,49 @@ class Entry extends AbstractModel implements EntryInterface
     }
 
     /**
-     * Whether this entry is shown on every product page.
+     * Whether this entry is not attached to one product (product ID 0).
+     *
+     * Such an entry shows on every product page, or, when it is limited to
+     * categories, on the products in those categories.
      *
      * @return bool
      */
     public function isShared(): bool
     {
         return $this->getProductId() === 0;
+    }
+
+    /**
+     * Categories the entry is limited to; empty when it is not limited.
+     *
+     * @return int[]
+     */
+    public function getCategoryIds(): array
+    {
+        return (new ProductScope())->cleanIds($this->getData(self::CATEGORY_IDS) ?? []);
+    }
+
+    /**
+     * Limit the entry to these categories; an empty list removes the limit.
+     *
+     * Only an entry with product ID 0 can be limited; the resource model
+     * clears the list for an entry attached to a product.
+     *
+     * @param int[] $categoryIds
+     * @return $this
+     */
+    public function setCategoryIds(array $categoryIds): self
+    {
+        return $this->setData(self::CATEGORY_IDS, (new ProductScope())->cleanIds($categoryIds));
+    }
+
+    /**
+     * Whether the entry shows only on products in some categories.
+     *
+     * @return bool
+     */
+    public function isCategoryLimited(): bool
+    {
+        return $this->isShared() && $this->getCategoryIds() !== [];
     }
 }

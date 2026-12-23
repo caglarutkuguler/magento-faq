@@ -60,4 +60,28 @@
         </index>
     </table>
 
+    <!--
+        An entry with product ID 0 can be limited to categories: it then shows
+        only on products in one of them. No foreign key to the category table:
+        on Adobe Commerce its key is row_id, not entity_id. A row left behind
+        by a deleted category matches no product and is listed by
+        Troubleshooting.
+    -->
+    <table name="megventure_faq_category" resource="default" engine="innodb"
+           comment="FAQ entry limited to categories">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" comment="Entry ID"/>
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Category ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+            <column name="category_id"/>
+        </constraint>
+        <constraint xsi:type="foreign"
+                    referenceId="MEGVENTURE_FAQ_CATEGORY_ENTITY_ID_MEGVENTURE_FAQ_ENTITY_ID"
+                    table="megventure_faq_category" column="entity_id"
+                    referenceTable="megventure_faq" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <index referenceId="MEGVENTURE_FAQ_CATEGORY_CATEGORY_ID" indexType="btree">
+            <column name="category_id"/>
+        </index>
+    </table>
+
 </schema>

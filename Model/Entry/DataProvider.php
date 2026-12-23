@@ -13,6 +13,7 @@ use Magento\Framework\App\RequestInterface;
 use Magento\Ui\DataProvider\AbstractDataProvider;
 use Magento\Framework\App\Request\DataPersistorInterface;
 use Megventure\Faq\Model\Entry;
+use Megventure\Faq\Model\ResourceModel\Entry as EntryResource;
 use Megventure\Faq\Model\ResourceModel\Entry\Collection;
 use Megventure\Faq\Model\ResourceModel\Entry\CollectionFactory;
 
@@ -37,6 +38,7 @@ class DataProvider extends AbstractDataProvider
      * @param CollectionFactory $collectionFactory
      * @param DataPersistorInterface $dataPersistor
      * @param RequestInterface $request
+     * @param EntryResource $entryResource
      * @param array $meta
      * @param array $data
      */
@@ -47,6 +49,7 @@ class DataProvider extends AbstractDataProvider
         CollectionFactory $collectionFactory,
         private readonly DataPersistorInterface $dataPersistor,
         private readonly RequestInterface $request,
+        private readonly EntryResource $entryResource,
         array $meta = [],
         array $data = []
     ) {
@@ -70,8 +73,11 @@ class DataProvider extends AbstractDataProvider
         $collection = $this->collection;
         $collection->addStoreText($storeId);
 
+        $items = $collection->getItems();
+        $categories = $this->entryResource->readCategoryMap(array_map('intval', array_keys($items)));
+
         /** @var Entry $entry */
-        foreach ($collection->getItems() as $entry) {
+        foreach ($items as $entry) {
             $this->loadedData[$entry->getId()] = [
                 'entity_id' => $entry->getId(),
                 'product_id' => $entry->getProductId(),
@@ -79,6 +85,7 @@ class DataProvider extends AbstractDataProvider
                 'is_active' => $entry->isActive() ? '1' : '0',
                 'question' => $entry->getQuestion(),
                 'answer' => $entry->getAnswer(),
+                'category_ids' => array_map('strval', $categories[(int) $entry->getId()] ?? []),
                 'store_id' => $storeId,
             ];
         }

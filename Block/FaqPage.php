@@ -13,7 +13,7 @@ use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
 use Megventure\Faq\Model\Config;
 use Megventure\Faq\Model\Entry;
-use Megventure\Faq\Model\ResourceModel\Entry\CollectionFactory;
+use Megventure\Faq\Model\EntryList;
 
 /**
  * Every published entry, on one page.
@@ -27,13 +27,13 @@ class FaqPage extends Template
 
     /**
      * @param Context $context
-     * @param CollectionFactory $collectionFactory
+     * @param EntryList $entryList
      * @param Config $config
      * @param array $data
      */
     public function __construct(
         Context $context,
-        private readonly CollectionFactory $collectionFactory,
+        private readonly EntryList $entryList,
         private readonly Config $config,
         array $data = []
     ) {
@@ -41,7 +41,7 @@ class FaqPage extends Template
     }
 
     /**
-     * Published entries, shared ones first and then the product-specific ones.
+     * Published entries: shared ones first, then those limited to categories, then the product-specific ones.
      *
      * @return Entry[]
      */
@@ -51,23 +51,7 @@ class FaqPage extends Template
             return $this->entries;
         }
 
-        $storeId = (int) $this->_storeManager->getStore()->getId();
-
-        $collection = $this->collectionFactory->create();
-        $collection->addStoreText($storeId, $this->config->useDefaultText($storeId))
-            ->addActiveFilter()
-            ->addHasTextFilter();
-        $collection->getSelect()->order(
-            [
-                new \Zend_Db_Expr('main_table.product_id != 0 ASC'),
-                'main_table.position ASC',
-                'main_table.entity_id ASC',
-            ]
-        );
-
-        /** @var Entry[] $items */
-        $items = array_values($collection->getItems());
-        $this->entries = $items;
+        $this->entries = $this->entryList->forFaqPage((int) $this->_storeManager->getStore()->getId());
 
         return $this->entries;
     }

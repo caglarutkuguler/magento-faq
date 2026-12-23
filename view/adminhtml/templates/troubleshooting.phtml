@@ -1,0 +1,95 @@
+<?php
+/**
+ * Copyright 2007-2026 MEG Venture & Consulting Ltd.
+ *
+ * @author  MEG Venture & Consulting Ltd. <info@megventure.com>
+ * @license MIT
+ */
+declare(strict_types=1);
+
+// phpcs:disable Generic.Files.LineLength.TooLong
+/** @var \Megventure\Faq\Block\Adminhtml\Troubleshooting $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<fieldset class="admin__fieldset">
+    <legend class="admin__legend"><span><?= $escaper->escapeHtml(__('What does a product page list?')) ?></span></legend>
+    <form action="<?= $escaper->escapeUrl($block->getUrl('*/*/')) ?>" method="get">
+        <div class="admin__field">
+            <label class="admin__field-label" for="mf-probe-product"><span><?= $escaper->escapeHtml(__('Product ID or SKU')) ?></span></label>
+            <div class="admin__field-control">
+                <input type="text" class="admin__control-text" id="mf-probe-product" name="product" required
+                       value="<?= $escaper->escapeHtmlAttr($block->getProbeProduct()) ?>">
+            </div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label" for="mf-probe-store"><span><?= $escaper->escapeHtml(__('Store view')) ?></span></label>
+            <div class="admin__field-control">
+                <select class="admin__control-select" id="mf-probe-store" name="store_view">
+                    <?php foreach ($block->getStoreOptions() as $id => $name): ?>
+                        <option value="<?= (int) $id ?>"<?= $id === $block->getProbeStoreId() ? ' selected' : '' ?>><?= $escaper->escapeHtml($name) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="action-default primary"><span><?= $escaper->escapeHtml(__('Check')) ?></span></button>
+    </form>
+    <?php if ($block->hasProbe()): ?>
+        <?php $probe = $block->getProbe(); ?>
+        <?php if (!$probe['found']): ?>
+            <div class="message message-warning"><div><?= $escaper->escapeHtml(__('No product with ID or SKU "%1".', $probe['product'])) ?></div></div>
+        <?php else: ?>
+            <p><?= $escaper->escapeHtml(__('Product: %1', $probe['product'])) ?></p>
+            <p><?= $escaper->escapeHtml(__('Its categories: %1', $probe['categories'])) ?></p>
+            <?php foreach ($probe['notes'] as $note): ?>
+                <div class="message message-notice"><div><?= $escaper->escapeHtml($note) ?></div></div>
+            <?php endforeach; ?>
+            <?php if (!$probe['rows']): ?>
+                <div class="message message-warning"><div><?= $escaper->escapeHtml(__('The page lists no FAQ entry.')) ?></div></div>
+            <?php else: ?>
+                <table class="data-grid" id="mf-probe-rows">
+                    <thead>
+                        <tr>
+                            <th class="data-grid-th">#</th>
+                            <th class="data-grid-th"><?= $escaper->escapeHtml(__('ID')) ?></th>
+                            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Question')) ?></th>
+                            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Listed because of')) ?></th>
+                            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Position')) ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($probe['rows'] as $i => $row): ?>
+                            <tr>
+                                <td><?= (int) $i + 1 ?></td>
+                                <td><?= (int) $row['id'] ?></td>
+                                <td><?= $escaper->escapeHtml($row['question']) ?></td>
+                                <td><?= $escaper->escapeHtml($row['source']) ?></td>
+                                <td><?= (int) $row['position'] ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php endif; ?>
+        <?php endif; ?>
+    <?php endif; ?>
+</fieldset>
+<fieldset class="admin__fieldset">
+    <legend class="admin__legend"><span><?= $escaper->escapeHtml(__('Health checks')) ?></span></legend>
+    <table class="data-grid" id="mf-checks">
+        <thead>
+            <tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Check')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Status')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Details')) ?></th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($block->getChecks() as $check): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($check['label']) ?></td>
+                    <td><span class="<?= $escaper->escapeHtmlAttr($block->getSeverityClass($check['status'])) ?>"><span><?= $escaper->escapeHtml($block->getStatusLabel($check['status'])) ?></span></span></td>
+                    <td><?= $escaper->escapeHtml($check['message']) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+</fieldset>

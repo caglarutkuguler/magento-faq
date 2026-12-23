@@ -17,6 +17,16 @@
                 <class>primary</class>
                 <label translate="true">Add FAQ Entry</label>
             </button>
+            <button name="transfer">
+                <url path="*/transfer/"/>
+                <class>secondary</class>
+                <label translate="true">Import / Export</label>
+            </button>
+            <button name="troubleshooting">
+                <url path="*/troubleshooting/"/>
+                <class>secondary</class>
+                <label translate="true">Troubleshooting</label>
+            </button>
         </buttons>
     </settings>
 
@@ -78,6 +88,27 @@
             <settings>
                 <filter>textRange</filter>
                 <label translate="true">Product ID</label>
+            </settings>
+        </column>
+
+        <column name="category_ids" class="Megventure\Faq\Ui\Component\Listing\Column\Categories"
+                sortOrder="33">
+            <settings>
+                <options class="Megventure\Faq\Model\Source\Category"/>
+                <filter>select</filter>
+                <dataType>text</dataType>
+                <sortable>false</sortable>
+                <label translate="true">Categories</label>
+            </settings>
+        </column>
+
+        <column name="is_category_limited" component="Magento_Ui/js/grid/columns/select" sortOrder="36">
+            <settings>
+                <options class="Magento\Config\Model\Config\Source\Yesno"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <sortable>false</sortable>
+                <label translate="true">Limited to categories</label>
             </settings>
         </column>
 

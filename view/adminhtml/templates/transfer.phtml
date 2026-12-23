@@ -1,0 +1,81 @@
+<?php
+/**
+ * Copyright 2007-2026 MEG Venture & Consulting Ltd.
+ *
+ * @author  MEG Venture & Consulting Ltd. <info@megventure.com>
+ * @license MIT
+ */
+declare(strict_types=1);
+
+// phpcs:disable Generic.Files.LineLength.TooLong
+/** @var \Megventure\Faq\Block\Adminhtml\Transfer $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$report = $block->getReport();
+?>
+<?php if ($report !== null): ?>
+    <div class="message <?= $report['errors'] ? 'message-warning' : 'message-success' ?>">
+        <div>
+            <?php if ($report['dry_run']): ?>
+                <strong><?= $escaper->escapeHtml(__('Check only, nothing was saved.')) ?></strong>
+            <?php endif; ?>
+            <?= $escaper->escapeHtml(__(
+                '%1 row(s) create an entry, %2 row(s) update one, %3 row(s) skipped.',
+                $report['created'],
+                $report['updated'],
+                $report['skipped']
+            )) ?>
+        </div>
+    </div>
+    <?php if ($report['errors']): ?>
+        <div class="admin__data-grid-wrap">
+            <table class="data-grid">
+                <thead>
+                    <tr>
+                        <th class="data-grid-th"><span class="data-grid-cell-content"><?= $escaper->escapeHtml(__('Row')) ?></span></th>
+                        <th class="data-grid-th"><span class="data-grid-cell-content"><?= $escaper->escapeHtml(__('Problem')) ?></span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($report['errors'] as $error): ?>
+                        <tr>
+                            <td><?= (int) $error['row'] ?></td>
+                            <td><?= $escaper->escapeHtml($error['message']) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
+<?php endif; ?>
+<fieldset class="admin__fieldset">
+    <legend class="admin__legend"><span><?= $escaper->escapeHtml(__('Export')) ?></span></legend>
+    <p><?= $escaper->escapeHtml(__('Download every FAQ entry as a CSV file you can edit in a spreadsheet and import again: one row per entry and store view with text of its own.')) ?></p>
+    <p>
+        <a class="action-default" href="<?= $escaper->escapeUrl($block->getActionUrl('export')) ?>"><?= $escaper->escapeHtml(__('Export all entries')) ?></a>
+        <a class="action-default" href="<?= $escaper->escapeUrl($block->getActionUrl('sample')) ?>"><?= $escaper->escapeHtml(__('Download sample file')) ?></a>
+    </p>
+</fieldset>
+<form action="<?= $escaper->escapeUrl($block->getActionUrl('import')) ?>" method="post" enctype="multipart/form-data">
+    <?= $block->getBlockHtml('formkey') ?>
+    <fieldset class="admin__fieldset">
+        <legend class="admin__legend"><span><?= $escaper->escapeHtml(__('Import')) ?></span></legend>
+        <p><?= $escaper->escapeHtml(__('Rows with an entry_id update that entry; rows without one create a new entry with its default text. A column missing from the file leaves that value unchanged on an update. Rows with a problem are skipped and listed above; the other rows are imported.')) ?></p>
+        <ul>
+            <li><?= $escaper->escapeHtml(__('Columns: entry_id, store_id, question, answer, product_id, category_ids, position, is_active. Only question is required for a new entry.')) ?></li>
+            <li><?= $escaper->escapeHtml(__('store_id 0 is the default text. A row with another store view ID writes that store view\'s question and answer for an existing entry.')) ?></li>
+            <li><?= $escaper->escapeHtml(__('product_id 0 makes a shared entry. category_ids limits an entry with product ID 0 to those categories, separated with a vertical bar, for example 12|15. An entry cannot have both a product and categories.')) ?></li>
+            <li><?= $escaper->escapeHtml(__('The file must be UTF-8, .csv, up to 2 MB.')) ?></li>
+        </ul>
+        <div class="admin__field">
+            <label class="admin__field-label" for="megventure-faq-import-file"><span><?= $escaper->escapeHtml(__('CSV file')) ?></span></label>
+            <div class="admin__field-control">
+                <input type="file" id="megventure-faq-import-file" name="import_file" accept=".csv" required>
+            </div>
+        </div>
+        <div class="admin__field admin__field-option">
+            <input type="checkbox" class="admin__control-checkbox" id="megventure-faq-dry-run" name="dry_run" value="1" checked>
+            <label class="admin__field-label" for="megventure-faq-dry-run"><span><?= $escaper->escapeHtml(__('Check only, do not save')) ?></span></label>
+        </div>
+        <button type="submit" class="action-default primary"><span><?= $escaper->escapeHtml(__('Import')) ?></span></button>
+    </fieldset>
+</form>

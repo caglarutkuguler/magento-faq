@@ -10,5 +10,21 @@
              parent="Magento_Backend::content_elements"
              action="megventure_faq/entry/"
              resource="Megventure_Faq::entry"/>
+        <add id="Megventure_Faq::transfer"
+             title="Product FAQ Import / Export"
+             translate="title"
+             module="Megventure_Faq"
+             sortOrder="41"
+             parent="Magento_Backend::content_elements"
+             action="megventure_faq/transfer/"
+             resource="Megventure_Faq::transfer"/>
+        <add id="Megventure_Faq::troubleshooting"
+             title="Product FAQ Troubleshooting"
+             translate="title"
+             module="Megventure_Faq"
+             sortOrder="42"
+             parent="Magento_Backend::content_elements"
+             action="megventure_faq/troubleshooting/"
+             resource="Megventure_Faq::troubleshooting"/>
     </menu>
 </config>
