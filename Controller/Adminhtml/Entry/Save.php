@@ -136,12 +136,14 @@ class Save extends Action implements HttpPostActionInterface
         $entry->setProductId($productId);
         $entry->setIsActive(!empty($data['is_active']));
 
-        // A new entry goes to the end of its own list rather than to the top,
-        // so adding one never reshuffles what the merchant already ordered.
-        if (!$entry->getId()) {
+        // A position typed in the form is kept. A new entry without one goes
+        // to the end of its own list rather than to the top, so adding one
+        // never reshuffles what the merchant already ordered.
+        $position = trim((string) ($data['position'] ?? ''));
+        if ($position !== '') {
+            $entry->setPosition((int) $position);
+        } elseif (!$entry->getId()) {
             $entry->setPosition($this->entryResource->nextPosition($productId));
-        } elseif (isset($data['position'])) {
-            $entry->setPosition((int) $data['position']);
         }
     }
 }

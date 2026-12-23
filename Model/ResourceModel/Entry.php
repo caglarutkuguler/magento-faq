@@ -136,7 +136,7 @@ class Entry extends AbstractDb
     {
         $connection = $this->getConnection();
         $select = $connection->select()
-            ->from($this->getMainTable(), ['next' => 'MAX(position) + 1'])
+            ->from($this->getMainTable(), ['next' => new \Zend_Db_Expr('MAX(position) + 1')])
             ->where('product_id = ?', $productId);
 
         return (int) $connection->fetchOne($select);

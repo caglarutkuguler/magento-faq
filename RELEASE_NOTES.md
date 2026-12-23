@@ -2,6 +2,12 @@
 
 _Only customer-relevant changes are listed. Internal refactoring, tests and housekeeping are omitted._
 
+## 1.1.6 — 2026-12-23
+
+### Fixed
+- Saving a new FAQ entry in Content > Elements > Product FAQ no longer fails with "The FAQ entry could not be saved: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'megventure_faq.MAX(position) + 1'". The query that finds the next free position now passes MAX(position) + 1 to the database as an expression, so new entries save on Magento 2.4.9
+- A Position typed for a new entry is kept. Before, a new entry was always placed at the end of its list; it still is when the Position field is left empty
+
 ## 1.1.5 — 2026-12-17
 
 ### Fixed

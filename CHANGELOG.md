@@ -4,6 +4,15 @@ All notable changes to Megventure_Faq are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [semantic versioning](https://semver.org/).
 
+## [1.1.6] — 2026-12-23
+
+### Fixed
+- Saving a new FAQ entry in Content > Elements > Product FAQ no longer fails with "The FAQ entry could not be saved: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'megventure_faq.MAX(position) + 1'". The query that finds the next free position now passes MAX(position) + 1 to the database as an expression, so new entries save on Magento 2.4.9.
+- A Position typed for a new entry is kept. Before, a new entry was always placed at the end of its list; it still is when the Position field is left empty.
+
+### Notes
+- Adobe Commerce Marketplace technical review (Magento 2.4.9 Open Source and Adobe Commerce, PHP 8.5) reported that a valid new entry did not save. Reproduced on 2.4.9 / PHP 8.5 with 1.1.5; fixed and tested with 1.1.6.
+
 ## [1.1.5] — 2026-12-17
 
 ### Fixed
