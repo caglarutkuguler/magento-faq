@@ -1,0 +1,64 @@
+<?php
+/**
+ * Copyright 2007-2026 MEG Venture & Consulting Ltd.
+ *
+ * @var \Megventure\Faq\Block\FaqPage $block
+ * @var \Magento\Framework\Escaper $escaper
+ *
+ * The FAQ page, grouped as PrestaShop Product FAQ does it: shared answers,
+ * then each category set, then each product. One group only is shown as a
+ * plain list; several are collapsible rows with the first one open. Plain
+ * <details> elements: no JavaScript, everything in the HTML.
+ */
+$groups = $block->getGroups();
+$openFirst = $block->openFirst();
+$linkText = $escaper->escapeHtml(__('Go to the product page'));
+$item = static function ($entry, bool $open) use ($escaper): string {
+    $tags = ['a', 'br', 'strong', 'em', 'ul', 'ol', 'li', 'p'];
+
+    return '<details class="megventure-faq__item"' . ($open ? ' open' : '') . '>'
+        . '<summary class="megventure-faq__question">' . $escaper->escapeHtml($entry->getQuestion()) . '</summary>'
+        . '<div class="megventure-faq__answer">' . $escaper->escapeHtml($entry->getAnswer(), $tags) . '</div>'
+        . '</details>';
+};
+?>
+<?php if ($groups): ?>
+    <section class="megventure-faq megventure-faq--page">
+        <?php if (count($groups) === 1): ?>
+            <?php $group = $groups[0]; ?>
+            <?php foreach ($group['entries'] as $i => $entry): ?>
+                <?= /* @noEscape */ $item($entry, $openFirst && $i === 0) ?>
+            <?php endforeach; ?>
+            <?php if ($group['url'] !== ''): ?>
+                <p class="megventure-faq__group-link">
+                    <a href="<?= $escaper->escapeUrl($group['url']) ?>"><?= /* @noEscape */ $linkText ?></a>
+                </p>
+            <?php endif; ?>
+        <?php else: ?>
+            <div class="megventure-faq__groups">
+                <?php foreach ($groups as $g => $group): ?>
+                    <details class="megventure-faq__group"
+                             id="megventure-faq-group-<?= $escaper->escapeHtmlAttr($group['key']) ?>"
+                             <?= $g === 0 ? 'open' : '' ?>>
+                        <summary class="megventure-faq__group-title">
+                            <span class="megventure-faq__group-name"><?= $escaper->escapeHtml($group['title']) ?></span>
+                            <span class="megventure-faq__group-count"><?= count($group['entries']) ?></span>
+                        </summary>
+                        <div class="megventure-faq__group-body">
+                            <?php foreach ($group['entries'] as $i => $entry): ?>
+                                <?= /* @noEscape */ $item($entry, $openFirst && $g === 0 && $i === 0) ?>
+                            <?php endforeach; ?>
+                            <?php if ($group['url'] !== ''): ?>
+                                <p class="megventure-faq__group-link">
+                                    <a href="<?= $escaper->escapeUrl($group['url']) ?>">
+                                        <?= /* @noEscape */ $linkText ?>
+                                    </a>
+                                </p>
+                            <?php endif; ?>
+                        </div>
+                    </details>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+    </section>
+<?php endif; ?>

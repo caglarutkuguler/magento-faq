@@ -196,7 +196,12 @@ class Collection extends AbstractCollection
     {
         $terms = $categoryScope
             ? (new ProductScope())->pageOrder($this->getTable(EntryResource::CATEGORY_TABLE))
-            : ['main_table.product_id != 0 ASC', 'main_table.position ASC', 'main_table.entity_id ASC'];
+            : [
+                'main_table.product_id != 0 ASC',
+                'main_table.product_id ASC',
+                'main_table.position ASC',
+                'main_table.entity_id ASC',
+            ];
 
         $this->getSelect()->order(array_map(
             static fn (string $term): \Zend_Db_Expr => new \Zend_Db_Expr($term),

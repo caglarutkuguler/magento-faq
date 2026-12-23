@@ -70,9 +70,82 @@
     margin-bottom: 0;
 }
 
+/* FAQ page groups: shared answers, category sets, products. */
+.megventure-faq__groups {
+    border-top: 1px solid rgba(0, 0, 0, .12);
+}
+
+.megventure-faq__group {
+    border-bottom: 1px solid rgba(0, 0, 0, .12);
+}
+
+.megventure-faq__group-title {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 1rem 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.35;
+    cursor: pointer;
+    list-style: none;
+}
+
+.megventure-faq__group-title::-webkit-details-marker {
+    display: none;
+}
+
+.megventure-faq__group-title::before {
+    content: '';
+    flex: none;
+    width: .5rem;
+    height: .5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    opacity: .55;
+    transform: rotate(-45deg);
+}
+
+.megventure-faq__group[open] > .megventure-faq__group-title::before {
+    transform: rotate(45deg);
+}
+
+.megventure-faq__group-name {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.megventure-faq__group-count {
+    flex: none;
+    min-width: 2rem;
+    padding: .1rem .55rem;
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: 999px;
+    font-size: .8rem;
+    text-align: center;
+    opacity: .75;
+}
+
+.megventure-faq__group-body {
+    padding: 0 0 1rem 1.25rem;
+}
+
+.megventure-faq__group-body .megventure-faq__item:last-of-type {
+    border-bottom: 0;
+}
+
+.megventure-faq__group-link {
+    margin: .75rem 0 0;
+}
+
+.megventure-faq__group-link a::after {
+    content: ' \2192';
+}
+
 /* A printed page has no one to click it, so show every answer. */
 @media print {
-    .megventure-faq__answer {
+    .megventure-faq__answer,
+    .megventure-faq__group-body {
         display: block !important;
     }
 

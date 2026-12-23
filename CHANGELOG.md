@@ -4,6 +4,17 @@ All notable changes to Megventure_Faq are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [semantic versioning](https://semver.org/).
 
+## [1.2.1] — 2026-12-23
+
+### Changed
+- The FAQ page groups its entries as PrestaShop Product FAQ does: "Questions about the shop" (shared entries) first, then one group per category set, named after the entry's first category and ordered by category ID, then one group per product, named after the product and ordered by product ID, with a "Go to the product page" link. With several groups each is a collapsible row with its number of entries and the first group open; with one group the page is a plain list as before. Groups without entries are not shown.
+- Entries whose product is deleted, disabled or not in the store's website, and entries limited only to categories that no longer exist in the store, are left off the FAQ page (and so off its FAQPage markup in Megventure AI Visibility 1.4.6 and later).
+
+### Notes
+- New template `faq-page.phtml` for the FAQ page; the product block keeps `entries.phtml`. A theme that overrides `Megventure_Faq::entries.phtml` for the FAQ page needs the same override for `faq-page.phtml`.
+- `Model/EntryList::faqPageGroups()` builds the groups; `forFaqPage()` returns their entries in page order, so the FAQPage markup lists the same questions in the same order. `EntryList` receives more dependencies: run `setup:di:compile` in production mode.
+- New texts in 9 languages.
+
 ## [1.2.0] — 2026-12-23
 
 ### Added

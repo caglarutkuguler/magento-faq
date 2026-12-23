@@ -29,6 +29,12 @@
     list-style: decimal;
 }
 
+.megventure-faq__group-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.megventure-faq__group-link a,
 .megventure-faq__answer a {
     text-decoration: underline;
 }

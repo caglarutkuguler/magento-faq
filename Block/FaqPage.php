@@ -26,6 +26,11 @@ class FaqPage extends Template
     private ?array $entries = null;
 
     /**
+     * @var array|null
+     */
+    private ?array $groups = null;
+
+    /**
      * @param Context $context
      * @param EntryList $entryList
      * @param Config $config
@@ -51,9 +56,28 @@ class FaqPage extends Template
             return $this->entries;
         }
 
-        $this->entries = $this->entryList->forFaqPage((int) $this->_storeManager->getStore()->getId());
+        $this->entries = [];
+        foreach ($this->getGroups() as $group) {
+            foreach ($group['entries'] as $entry) {
+                $this->entries[] = $entry;
+            }
+        }
 
         return $this->entries;
+    }
+
+    /**
+     * The page's groups: shared answers, each category set, each product.
+     *
+     * @return array List of ['key' => string, 'title' => string, 'url' => string, 'entries' => Entry[]]
+     */
+    public function getGroups(): array
+    {
+        if ($this->groups === null) {
+            $this->groups = $this->entryList->faqPageGroups((int) $this->_storeManager->getStore()->getId());
+        }
+
+        return $this->groups;
     }
 
     /**

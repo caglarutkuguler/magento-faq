@@ -98,7 +98,8 @@ class ProductScopeTest extends TestCase
 
         $this->assertSame('main_table.product_id != 0 ASC', $order[0]);
         $this->assertStringContainsString('MIN(mfo.category_id)', $order[1]);
-        $this->assertCount(4, $order);
+        $this->assertSame('main_table.product_id ASC', $order[2]);
+        $this->assertCount(5, $order);
     }
 
     /**

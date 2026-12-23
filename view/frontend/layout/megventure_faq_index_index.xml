@@ -8,7 +8,7 @@
         <referenceContainer name="content">
             <block class="Megventure\Faq\Block\FaqPage"
                    name="megventure.faq.page"
-                   template="Megventure_Faq::entries.phtml"/>
+                   template="Megventure_Faq::faq-page.phtml"/>
         </referenceContainer>
     </body>
 </page>

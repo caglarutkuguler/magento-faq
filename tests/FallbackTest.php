@@ -243,7 +243,7 @@ namespace {
         substr_count($list, 'addStoreText($storeId, $this->config->useDefaultText($storeId))') === 2,
         'Model/EntryList.php passes useDefaultText() for the product page and the FAQ page'
     );
-    foreach (['Block/ProductFaq.php' => 'forProduct(', 'Block/FaqPage.php' => 'forFaqPage('] as $file => $call) {
+    foreach (['Block/ProductFaq.php' => 'forProduct(', 'Block/FaqPage.php' => 'faqPageGroups('] as $file => $call) {
         $src = (string) file_get_contents($root . '/' . $file);
         ok(str_contains($src, '$this->entryList->' . $call), $file . ' reads its entries from EntryList');
     }

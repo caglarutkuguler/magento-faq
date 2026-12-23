@@ -97,6 +97,7 @@ class ProductScope
             'main_table.product_id != 0 ASC',
             '(SELECT MIN(mfo.category_id) FROM ' . $this->quote($categoryTable) . ' AS mfo'
                 . ' WHERE mfo.entity_id = main_table.entity_id) ASC',
+            'main_table.product_id ASC',
             'main_table.position ASC',
             'main_table.entity_id ASC',
         ];

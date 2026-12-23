@@ -19,7 +19,9 @@ Free and open source (MIT), by [megventure.com](https://megventure.com).
   entries out for products in the chosen categories — useful when one part of
   the catalogue needs its own set of answers. Subcategories are not included by
   themselves.
-- **A FAQ page** at `/faq` lists everything you have published.
+- **A FAQ page** at `/faq` lists everything you have published, grouped: questions
+  about the shop, then each category set, then each product (with a link to
+  its page). With a single group the page is a plain list.
 - **Per store view text.** Each entry carries one question and answer per store
   view, with the default store's text as a fallback, so a shop in eight
   languages does not need eight sets of entries. Switch *Fall back to the

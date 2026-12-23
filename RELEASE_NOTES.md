@@ -2,6 +2,12 @@
 
 _Only customer-relevant changes are listed. Internal refactoring, tests and housekeeping are omitted._
 
+## 1.2.1 — 2026-12-23
+
+### Improved
+- The FAQ page groups its entries as PrestaShop Product FAQ does: "Questions about the shop" (shared entries) first, then one group per category set, named after the entry's first category and ordered by category ID, then one group per product, named after the product and ordered by product ID, with a "Go to the product page" link. With several groups each is a collapsible row with its number of entries and the first group open; with one group the page is a plain list as before. Groups without entries are not shown
+- Entries whose product is deleted, disabled or not in the store's website, and entries limited only to categories that no longer exist in the store, are left off the FAQ page (and so off its FAQPage markup in Megventure AI Visibility 1.4.6 and later)
+
 ## 1.2.0 — 2026-12-23
 
 ### New
@@ -19,8 +25,3 @@ _Only customer-relevant changes are listed. Internal refactoring, tests and hous
 ### Fixed
 - Saving a new FAQ entry in Content > Elements > Product FAQ no longer fails with "The FAQ entry could not be saved: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'megventure_faq.MAX(position) + 1'". The query that finds the next free position now passes MAX(position) + 1 to the database as an expression, so new entries save on Magento 2.4.9
 - A Position typed for a new entry is kept. Before, a new entry was always placed at the end of its list; it still is when the Position field is left empty
-
-## 1.1.5 — 2026-12-17
-
-### Fixed
-- Stores > Configuration no longer fails with an error page (HTTP 500) when Product FAQ is the only MEG Venture extension in the store. The Product FAQ settings were placed under the MEG Venture tab, but only the other MEG Venture extensions defined that tab, so a store without them could not open the Configuration page. Product FAQ now defines the tab itself, with the same name and position as the other MEG Venture extensions; the Configuration page and Stores > Configuration > MEG Venture > Product FAQ open with or without other MEG Venture extensions
